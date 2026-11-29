@@ -7,27 +7,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-          <header>
-        <div class="header-graphic">
-            <!-- Рисуем векторную арку -->
-            <svg class="arch-svg" viewBox="0 0 400 200" preserveAspectRatio="none">
-                <path d="M 10,190 A 190,190 0 0,1 390,190" 
-                      fill="none" 
-                      stroke="var(--wine)" 
-                      stroke-width="8" 
-                      stroke-linecap="round"/>
-                <!-- Черная тень для арки -->
-                <path d="M 10,190 A 190,190 0 0,1 390,190" 
-                      fill="none" 
-                      stroke="var(--black)" 
-                      stroke-width="8" 
-                      stroke-linecap="round"
-                      transform="translate(4, 4)"/>
-            </svg>
-            <h1 id="main-title">Наши арт-пространства</h1>
-        </div>
+    <header class="custom-header">
+        <!-- Текст заголовка скрыт визуально, но нужен для поисковиков -->
+        <h1 id="main-title" style="display: none;">Наши арт-пространства</h1>
         
-        <div class="tabs">
+        <div class="header-buttons">
             <button onclick="switchCafe('cafe1')">КофеБара</button>
             <button onclick="switchCafe('cafe2')">Кафе №2</button>
         </div>

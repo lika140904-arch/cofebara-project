@@ -1,9 +1,9 @@
 const cafes = {
     cafe1: {
         name: "КофеБара",
-        description: "Уютное арт-пространство, специализирующееся на крафтовых напитках. У нас вы можете попробовать самые разнообразные авторские десерты, согревающие чаи, молочные коктейли, идеальный кофе, и все это под лайв-выступления.",
-        address: "ул. Казыбек би 43",
-        phone: "+7 (701) 912-00-20",
+        description: "Уютное арт-пространство, специализирующееся на крафтовых напитках. У нас вы найдете авторские десерты, согревающие чаи, молочные коктейли и, конечно, идеальный кофе. Интерьер выполнен в теплых тонах с кирпичными стенами, а главные обитатели наших стен — забавные капибары.",
+        address: "ул. Примерная, д. 1",
+        phone: "+7 (999) 111-22-33",
         menu: [
             { category: "Крафтовый кофе", items: ["Раф капибара (с соленой карамелью) — 300 ₽", "Флэт уайт — 250 ₽", "Эспрессо-тоник — 280 ₽"] },
             { category: "Авторские десерты", items: ["Чизкейк с матчей — 350 ₽", "Тарт с лесными ягодами — 320 ₽", "Круассан с миндалем — 200 ₽"] },
@@ -12,46 +12,52 @@ const cafes = {
         image: "images/capybara.jpg"
     },
     cafe2: {
-        name: "Капсула времени",
+        name: "Кафе №2",
         description: "Второе арт-пространство (описание скоро появится).",
         address: "ул. Примерная, д. 2",
-        phone: "+7 (999) 912-00-20",
+        phone: "+7 (999) 444-55-66",
         menu: [],
         image: ""
     }
 };
 
-// Мероприятия (добавили поле isArchive)
+// ВАЖНО: Даты теперь пишем в формате "ГГГГ-ММ-ДД" (Год-Месяц-День)
 const events = [
     {
-        date: "15 Ноября",
+        date: "2026-11-15", // 15 ноября 2026 года
         time: "19:00",
         title: "Арт-лекция: Французская новая волна в кино",
         location: "КофеБара",
-        description: "Обсуждаем Годара и Трюффо за чашкой капучино.",
-        isArchive: false // Текущее
+        description: "Обсуждаем Годара и Трюффо за чашкой капучино."
     },
     {
-        date: "18 Ноября",
+        date: "2026-11-18",
         time: "20:00",
         title: "Акустический концерт",
         location: "Кафе №2",
-        description: "Живая музыка в теплой атмосфере.",
-        isArchive: false // Текущее
+        description: "Живая музыка в теплой атмосфере."
     },
     {
-        date: "20 Октября",
+        date: "2026-10-20", // Это мероприятие уже прошло (для примера)
         time: "18:00",
         title: "Выставка картин с капибарами",
         location: "КофеБара",
-        description: "Открытие выставки местных художников.",
-        isArchive: true // Архив
+        description: "Открытие выставки местных художников."
     }
 ];
 
 let currentCafe = 'cafe1';
 let currentTab = 'main';
-let isArchiveView = false; // Флаг для отображения архива
+let isArchiveView = false;
+
+// Функция для красивого отображения даты (из "2026-11-15" делает "15 Ноября")
+function formatDate(dateString) {
+    const months = ["Января", "Февраля", "Марта", "Апреля", "Мая", "Июня", "Июля", "Августа", "Сентября", "Октября", "Ноября", "Декабря"];
+    const dateObj = new Date(dateString);
+    const day = dateObj.getDate();
+    const month = months[dateObj.getMonth()];
+    return `${day} ${month}`;
+}
 
 function renderAfisha() {
     const currentList = document.getElementById("afisha-current");
@@ -60,24 +66,36 @@ function renderAfisha() {
     currentList.innerHTML = "";
     archiveList.innerHTML = "";
 
+    // Получаем сегодняшнюю дату (без учета времени, только год-месяц-день)
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     events.forEach(event => {
+        // Превращаем строку даты мероприятия в объект Date
+        const eventDate = new Date(event.date);
+        
+        // Если дата мероприятия меньше сегодняшней — оно в архиве
+        const isPast = eventDate < today;
+
         const card = document.createElement("div");
         card.classList.add("afisha-card");
+        
+        // Выводим красивую дату через нашу функцию
         card.innerHTML = `
-            <div class="event-date">${event.date} в ${event.time}</div>
+            <div class="event-date">${formatDate(event.date)} в ${event.time}</div>
             <h3>${event.title}</h3>
             <p class="event-location">📍 ${event.location}</p>
             <p>${event.description}</p>
         `;
 
-        if (event.isArchive) {
+        if (isPast) {
             archiveList.appendChild(card);
         } else {
             currentList.appendChild(card);
         }
     });
 
-    // Показываем/скрываем архив в зависимости от флага
+    // Показываем/скрываем архив
     if (isArchiveView) {
         currentList.classList.add("hidden");
         archiveList.classList.remove("hidden");
@@ -92,7 +110,6 @@ function toggleArchive() {
     renderAfisha();
 }
 
-// Функции переключения кафе и меню (без изменений)
 function switchCafe(cafeId) {
     currentCafe = cafeId;
     currentTab = 'main';

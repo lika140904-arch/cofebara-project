@@ -9,15 +9,33 @@
 <body>
     <header>
         <h1 id="main-title">Наши арт-пространства</h1>
-        <!-- Кнопки переключения -->
         <div class="tabs">
             <button onclick="switchCafe('cafe1')">КофеБара</button>
-            <button onclick="switchCafe('cafe2')">Капсула времени</button>
+            <button onclick="switchCafe('cafe2')">Капсула Времени</button>
         </div>
     </header>
 
+    <!-- Блок Афиши -->
+    <section class="afisha-section">
+        <div class="afisha-header">
+            <h2>Афиша на Ноябрь</h2>
+            <button class="archive-btn" onclick="toggleArchive()">Архив мероприятий</button>
+        </div>
+        
+        <!-- Текущая афиша -->
+        <div id="afisha-current" class="afisha-grid">
+            <!-- Сюда скрипт будет вставлять карточки текущих мероприятий -->
+        </div>
+
+        <!-- Архив (скрыт по умолчанию) -->
+        <div id="afisha-archive" class="afisha-grid hidden">
+            <!-- Сюда скрипт будет вставлять архивные мероприятия -->
+        </div>
+    </section>
+
+    <!-- Блок для контента конкретного кафе -->
     <main id="content">
-        <!-- Сюда скрипт будет вставлять контент -->
+        <!-- Сюда скрипт будет вставлять описание кафе или меню -->
     </main>
 
     <script src="script.js"></script>

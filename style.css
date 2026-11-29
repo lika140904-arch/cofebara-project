@@ -22,50 +22,48 @@ body {
 }
 
 /* --- Шапка с аркой --- */
-header {
-    padding: 60px 20px 40px 20px;
-    background-color: transparent;
-    margin-bottom: 40px;
+/* --- Шапка с картинкой --- */
+.custom-header {
+    width: 100%;
+    /* Ставим твою картинку на фон */
+    background-image: url('images/header-bg.jpg'); 
+    background-size: cover; /* Картинка заполняет весь блок без искажений */
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 400px; /* Высота шапки, подгони под свою картинку */
     display: flex;
     flex-direction: column;
+    justify-content: flex-end; /* Кнопки прижимаются к низу */
     align-items: center;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+    border-bottom: 4px solid var(--black); /* Черная полоса для завершенности */
 }
 
-.header-graphic {
-    position: relative;
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto 40px auto;
+/* Контейнер для кнопок */
+.header-buttons {
     display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    padding-bottom: 20px;
+    gap: 20px;
 }
 
-/* SVG арка */
-.arch-svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-}
-
-h1 {
-    position: relative;
-    z-index: 1;
-    font-size: 2.6rem;
-    font-weight: bold;
-    letter-spacing: 4px;
+/* Стили для кнопок (оставляем строгими) */
+.custom-header button {
+    padding: 12px 30px;
+    border: 2px solid var(--black);
+    background: var(--beige); /* Бежевый фон, чтобы читалось на любой картинке */
+    color: var(--black);
+    cursor: pointer;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
     text-transform: uppercase;
-    color: var(--ochre); 
-    text-shadow: 2px 2px 0px var(--wine);
-    margin: 0;
-    padding: 0 20px;
-    background-color: var(--beige); /* Перекрываем арку фоном, чтобы текст выезжал за нее */
-    transform: translateY(10px); /* Сдвигаем текст чуть ниже */
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.custom-header button:hover {
+    background: var(--black);
+    color: var(--beige);
 }
 
 /* Кнопки переключения */

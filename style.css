@@ -23,34 +23,47 @@ body {
 
 /* --- Шапка --- */
 header {
-    padding: 50px 20px;
-    background-color: transparent;
-    border-bottom: 2px solid var(--black);
-    margin-bottom: 40px;
+    padding: 60px 20px;
+    /* Черный фон с геометрическим узором из линий */
+    background-color: var(--black);
+    background-image: 
+        linear-gradient(45deg, transparent 48%, #2a2a2a 49%, #2a2a2a 51%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, #2a2a2a 49%, #2a2a2a 51%, transparent 52%);
+    background-size: 40px 40px; /* Размер узора */
+    border-bottom: 4px solid var(--ochre); /* Охристая полоса снизу для контраста */
+    margin-bottom: 50px;
+    color: var(--white); /* Белый текст на черном фоне */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
-
 h1 {
-    margin-bottom: 25px;
-    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-size: 2.8rem;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
     text-transform: uppercase;
-    color: var(--black);
+    color: var(--ochre); /* Заголовок цвета охры на черном фоне */
+    text-shadow: 2px 2px 0px #000; /* Тень для объема */
 }
 
-/* Кнопки переключения кафе */
 .tabs button {
-    padding: 12px 25px;
+    padding: 12px 30px;
     margin: 0 10px;
-    border: 2px solid var(--black);
-    background: transparent;
-    color: var(--black);
+    border: 2px solid var(--beige); /* Светлая рамка */
+    background: var(--black); /* Черный фон кнопки, чтобы перекрыть узор */
+    color: var(--beige);
     cursor: pointer;
-    font-family: 'Segoe UI', sans-serif; /* Для кнопок оставим гротеск */
+    font-family: 'Segoe UI', sans-serif;
     font-size: 1rem;
     font-weight: 600;
     text-transform: uppercase;
     transition: all 0.3s ease;
+}
+
+.tabs button:hover {
+    background: var(--ochre); /* При наведении кнопка становится охристой */
+    color: var(--black);
+    border-color: var(--ochre);
+}
 }
 
 .tabs button:hover {

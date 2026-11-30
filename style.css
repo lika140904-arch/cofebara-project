@@ -285,14 +285,20 @@ body {
 /* --- МИНИМАЛИСТИЧНЫЕ ТЕКСТОВЫЕ КНОПКИ --- */
 
 /* Контейнер для кнопок */
+/* Контейнер для кнопок */
 .header-buttons {
     display: flex !important;
-    flex-direction: column !important; /* Ставим кнопки друг под другом */
+    flex-direction: column !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 15px !important; /* Расстояние между надписями (сделал чуть меньше, чтобы смотрелось аккуратнее) */
+    gap: 20px !important; /* Расстояние между кнопками */
     width: 100% !important;
     margin: 30px auto 0 auto !important;
+}
+
+/* Отделяем кнопку "О нас" от остальных (добавляем отступ снизу только ей) */
+.header-buttons .btn-about {
+    margin-bottom: 40px !important; 
 }
 
 /* Общие стили для текстовых кнопок */
@@ -316,24 +322,25 @@ body {
 }
 
 /* Стили текста */
+/* Стили текста */
 .cafe-btn .btn-text {
-    font-family: 'Segoe UI', sans-serif !important; /* Гротеск для навигации */
+    font-family: 'Segoe UI', sans-serif !important;
     font-size: 1.2rem !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: 2px !important;
-    color: #1A1A1A !important; /* Черный текст */
-    text-shadow: none !important; /* Убираем тень */
+    color: #FFFFFF !important; /* БЕЛЫЙ ЦВЕТ ТЕКСТА */
+    text-shadow: none !important; 
     transition: all 0.3s ease !important;
 }
 
 /* Эффект подчеркивания при наведении */
+/* Эффект подчеркивания при наведении */
 .cafe-btn:hover .btn-text {
-    color: #6B2D39 !important; /* Текст становится винным */
-    border-bottom: 2px solid #6B2D39 !important; /* Появляется подчеркивание */
-    padding-bottom: 2px !important; /* Отступ от текста до линии */
+    color: #D9A05B !important; /* Охристый цвет при наведении */
+    border-bottom: 2px solid #D9A05B !important; 
+    padding-bottom: 2px !important; 
 }
-
 /* Убираем эффект поднятия (transform) при наведении */
 .cafe-btn:hover {
     transform: none !important;

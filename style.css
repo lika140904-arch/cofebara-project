@@ -354,3 +354,22 @@ body {
 .btn-cafe2 {
     background-image: url('images/btn-cafe2.jpg') !important; 
 }
+/* Стили для кнопки "О нас" */
+.btn-about {
+    background-color: #6B2D39 !important; /* Винный фон */
+    background-image: none !important; /* Убираем картинку */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+/* Убираем затемнение для кнопки О нас, так как нет картинки */
+.btn-about::before {
+    display: none !important;
+}
+
+/* Цвет текста для О нас */
+.btn-about .btn-text {
+    color: #D9A05B !important; /* Охристый текст */
+    text-shadow: 2px 2px 0px #1A1A1A !important;
+}

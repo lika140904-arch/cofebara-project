@@ -12,9 +12,18 @@
         <!-- Текст заголовка скрыт визуально, но нужен для поисковиков -->
         <h1 id="main-title" style="display: none;">Наши арт-пространства</h1>
         
-        <div class="header-buttons">
-            <button onclick="switchCafe('cafe1')">КофеБара</button>
-            <button onclick="switchCafe('cafe2')">Кафе №2</button>
+               <div class="header-buttons">
+            <!-- Новая кнопка О нас -->
+            <button class="cafe-btn btn-about" onclick="switchCafe('about')">
+                <span class="btn-text">О нас</span>
+            </button>
+            
+            <button class="cafe-btn btn-cafe1" onclick="switchCafe('cafe1')">
+                <span class="btn-text">КофеБара</span>
+            </button>
+            <button class="cafe-btn btn-cafe2" onclick="switchCafe('cafe2')">
+                <span class="btn-text">Капсула времени</span>
+            </button>
         </div>
     </header>
 

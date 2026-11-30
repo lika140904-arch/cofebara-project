@@ -287,11 +287,10 @@ body {
 /* Контейнер для кнопок */
 .header-buttons {
     display: flex !important;
-    flex-direction: row !important; /* Ставим кнопки в строку, как меню */
+    flex-direction: column !important; /* Ставим кнопки друг под другом */
     justify-content: center !important;
     align-items: center !important;
-    flex-wrap: wrap !important; /* Если не влезут на узком экране — перенесутся */
-    gap: 40px !important; /* Расстояние между надписями */
+    gap: 15px !important; /* Расстояние между надписями (сделал чуть меньше, чтобы смотрелось аккуратнее) */
     width: 100% !important;
     margin: 30px auto 0 auto !important;
 }

@@ -168,5 +168,7 @@ function renderContent() {
 
 window.onload = () => {
     renderAfisha();
+    // Меняем 'cafe1' на 'about', чтобы при загрузке открывался раздел О нас
+    currentCafe = 'about'; 
     renderContent();
 };

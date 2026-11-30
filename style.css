@@ -323,25 +323,32 @@ body {
 
 /* Стили текста */
 /* Стили текста */
+/* Стили текста */
 .cafe-btn .btn-text {
-    font-family: 'Segoe UI', sans-serif !important;
-    font-size: 1.2rem !important;
-    font-weight: 600 !important;
+    font-family: 'Montserrat', sans-serif !important; /* Новый стильный шрифт */
+    font-size: 1.6rem !important; /* Заметно крупнее (было 1.2rem) */
+    font-weight: 700 !important; /* Жирный */
     text-transform: uppercase !important;
-    letter-spacing: 2px !important;
-    color: #FFFFFF !important; /* БЕЛЫЙ ЦВЕТ ТЕКСТА */
+    letter-spacing: 4px !important; /* Широкий интервал между буквами */
+    color: #FFFFFF !important; 
     text-shadow: none !important; 
     transition: all 0.3s ease !important;
 }
 
 /* Эффект подчеркивания при наведении */
 /* Эффект подчеркивания при наведении */
+/* Эффект подчеркивания при наведении */
 .cafe-btn:hover .btn-text {
-    color: #D9A05B !important; /* Охристый цвет при наведении */
-    border-bottom: 2px solid #D9A05B !important; 
-    padding-bottom: 2px !important; 
+    color: #D9A05B !important; 
+    border-bottom: 3px solid #D9A05B !important; /* Линия чуть толще для крупного текста */
+    padding-bottom: 5px !important; 
 }
 /* Убираем эффект поднятия (transform) при наведении */
 .cafe-btn:hover {
     transform: none !important;
+}
+/* Увеличиваем кнопку "О нас" */
+.btn-about .btn-text {
+    font-size: 1.8rem !important; /* Еще крупнее */
+    letter-spacing: 5px !important;
 }

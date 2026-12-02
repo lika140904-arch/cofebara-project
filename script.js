@@ -224,7 +224,7 @@ const events = [
 
 let currentCafe = 'about';
 let currentTab = 'main';
-let isArchiveView = false;
+let currentFilter = 'week'; // 'week' - неделя, 'upcoming' - все будущие, 'archive' - архив
 let isFutureView = false;
 
 function formatDate(dateString) {
@@ -244,48 +244,64 @@ function updateAfishaTitle() {
 
 function renderAfisha() {
     updateAfishaTitle();
-    const currentList = document.getElementById("afisha-current");
-    const archiveList = document.getElementById("afisha-archive");
-    const futureBtn = document.getElementById("btn-future");
-    
-    currentList.innerHTML = "";
-    archiveList.innerHTML = "";
 
+    const grid = document.getElementById("afisha-grid");
+    grid.innerHTML = "";
+
+    // Получаем сегодняшнюю дату и дату через 7 дней
     const today = new Date();
-    today.setHours(0, 0, 0, 0); 
+    today.setHours(0, 0, 0, 0);
+    
     const nextWeek = new Date(today);
     nextWeek.setDate(today.getDate() + 7);
 
-    events.forEach(event => {
+    // Фильтруем мероприятия в зависимости от выбранной кнопки
+    let filteredEvents = events.filter(event => {
         const eventDate = new Date(event.date);
-        const isPast = eventDate < today;
-        const isThisWeek = eventDate >= today && eventDate <= nextWeek;
-
-        let shouldDisplay = false;
-        if (isArchiveView) {
-            shouldDisplay = isPast;
-        } else if (isFutureView) {
-            shouldDisplay = !isPast;
+        
+        if (currentFilter === 'archive') {
+            return eventDate < today; // Прошедшие
+        } else if (currentFilter === 'week') {
+            return eventDate >= today && eventDate <= nextWeek; // Ближайшая неделя
         } else {
-            shouldDisplay = isThisWeek;
-        }
-
-        if (shouldDisplay) {
-            const card = document.createElement("div");
-            card.classList.add("afisha-card");
-            card.innerHTML = `
-                <div class="event-date">${formatDate(event.date)} в ${event.time}</div>
-                <h3>${event.title}</h3>
-                <p class="event-location">📍 ${event.location}</p>
-                <p>${event.description}</p>
-            `;
-            if (isArchiveView) {
-                archiveList.appendChild(card);
-            } else {
-                currentList.appendChild(card);
-            }
+            return eventDate >= today; // Все грядущие
         }
     });
+
+    // Сортируем по дате (чтобы ближайшие были сверху)
+    filteredEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    // Если мероприятий нет, показываем заглушку
+    if (filteredEvents.length === 0) {
+        grid.innerHTML = `<p style="text-align: center; grid-column: 1 / -1; font-size: 1.2rem; color: #555;">На этот период мероприятий пока нет. Загляните позже!</p>`;
+        return;
+    }
+
+    // Отрисовываем карточки
+    filteredEvents.forEach(event => {
+        const card = document.createElement("div");
+        card.classList.add("afisha-card");
+        
+        card.innerHTML = `
+            <div class="event-date">${formatDate(event.date)} в ${event.time}</div>
+            <h3>${event.title}</h3>
+            <p class="event-location">📍 ${event.location}</p>
+            <p>${event.description}</p>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Функция переключения фильтров
+function setFilter(filterType) {
+    currentFilter = filterType;
+    
+    // Меняем активную кнопку
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active'); // Подсвечиваем нажатую кнопку
+    
+    renderAfisha();
+}
 
     if (!isArchiveView && !isFutureView && currentList.innerHTML === "") {
         currentList.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #666; font-size: 1.2rem; padding: 20px;">На ближайшую неделю мероприятий пока нет. Нажмите «Грядущие мероприятия», чтобы увидеть все.</p>`;

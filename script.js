@@ -173,6 +173,7 @@ const events = [
 let currentCafe = 'about';
 let currentTab = 'main';
 let isArchiveView = false;
+let isFutureView = false; // НОВАЯ ПЕРЕМЕННАЯ
 
 function formatDate(dateString) {
     const months = ["Января", "Февраля", "Марта", "Апреля", "Мая", "Июня", "Июля", "Августа", "Сентября", "Октября", "Ноября", "Декабря"];
@@ -199,33 +200,77 @@ function renderAfisha() {
 
     const currentList = document.getElementById("afisha-current");
     const archiveList = document.getElementById("afisha-archive");
+    const futureBtn = document.getElementById("btn-future");
     
     currentList.innerHTML = "";
     archiveList.innerHTML = "";
 
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0); // Сбрасываем время, чтобы сравнивать только даты
+
+    // Вычисляем дату через 7 дней
+    const nextWeek = new Date(today);
+    nextWeek.setDate(today.getDate() + 7);
 
     events.forEach(event => {
         const eventDate = new Date(event.date);
         const isPast = eventDate < today;
+        const isThisWeek = eventDate >= today && eventDate <= nextWeek;
 
-        const card = document.createElement("div");
-        card.classList.add("afisha-card");
+        // Логика отображения:
+        // 1. Если включен архив - показываем только прошедшие
+        // 2. Если включен "Грядущие" - показываем все будущие
+        // 3. В обычном режиме - показываем только на ближайшую неделю
+        let shouldDisplay = false;
         
-        card.innerHTML = `
-            <div class="event-date">${formatDate(event.date)} в ${event.time}</div>
-            <h3>${event.title}</h3>
-            <p class="event-location">📍 ${event.location}</p>
-            <p>${event.description}</p>
-        `;
-
-        if (isPast) {
-            archiveList.appendChild(card);
+        if (isArchiveView) {
+            shouldDisplay = isPast;
+        } else if (isFutureView) {
+            shouldDisplay = !isPast;
         } else {
-            currentList.appendChild(card);
+            shouldDisplay = isThisWeek;
+        }
+
+        if (shouldDisplay) {
+            const card = document.createElement("div");
+            card.classList.add("afisha-card");
+            
+            card.innerHTML = `
+                <div class="event-date">${formatDate(event.date)} в ${event.time}</div>
+                <h3>${event.title}</h3>
+                <p class="event-location">📍 ${event.location}</p>
+                <p>${event.description}</p>
+            `;
+
+            if (isArchiveView) {
+                archiveList.appendChild(card);
+            } else {
+                currentList.appendChild(card);
+            }
         }
     });
+
+    // Если в ближайшую неделю ничего нет, показываем заглушку
+    if (!isArchiveView && !isFutureView && currentList.innerHTML === "") {
+        currentList.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #666;">На ближайшую неделю мероприятий пока нет. Нажмите «Грядущие мероприятия», чтобы увидеть все.</p>`;
+    }
+
+    // Переключаем видимость блоков и меняем текст на кнопке
+    if (isArchiveView) {
+        currentList.classList.add("hidden");
+        archiveList.classList.remove("hidden");
+        futureBtn.textContent = "Грядущие мероприятия";
+    } else {
+        currentList.classList.remove("hidden");
+        archiveList.classList.add("hidden");
+        
+        if (isFutureView) {
+            futureBtn.textContent = "Только на эту неделю";
+        } else {
+            futureBtn.textContent = "Грядущие мероприятия";
+        }
+    }
+}
 
     if (isArchiveView) {
         currentList.classList.add("hidden");
@@ -238,6 +283,14 @@ function renderAfisha() {
 
 function toggleArchive() {
     isArchiveView = !isArchiveView;
+    if (isArchiveView) isFutureView = false; // Сбрасываем другой режим
+    renderAfisha();
+}
+
+// НОВАЯ ФУНКЦИЯ
+function toggleFuture() {
+    isFutureView = !isFutureView;
+    if (isFutureView) isArchiveView = false; // Сбрасываем другой режим
     renderAfisha();
 }
 

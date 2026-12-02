@@ -225,7 +225,7 @@ const events = [
 let currentCafe = 'about';
 let currentTab = 'main';
 let currentFilter = 'week'; // 'week' - неделя, 'upcoming' - все будущие, 'archive' - архив
-let isFutureView = false;
+let galleryInterval = null;
 
 function formatDate(dateString) {
     const months = ["Января", "Февраля", "Марта", "Апреля", "Мая", "Июня", "Июля", "Августа", "Сентября", "Октября", "Ноября", "Декабря"];
@@ -246,38 +246,35 @@ function renderAfisha() {
     updateAfishaTitle();
 
     const grid = document.getElementById("afisha-grid");
+    if (!grid) return;
+    
     grid.innerHTML = "";
 
-    // Получаем сегодняшнюю дату и дату через 7 дней
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     
     const nextWeek = new Date(today);
     nextWeek.setDate(today.getDate() + 7);
 
-    // Фильтруем мероприятия в зависимости от выбранной кнопки
     let filteredEvents = events.filter(event => {
         const eventDate = new Date(event.date);
         
         if (currentFilter === 'archive') {
-            return eventDate < today; // Прошедшие
+            return eventDate < today;
         } else if (currentFilter === 'week') {
-            return eventDate >= today && eventDate <= nextWeek; // Ближайшая неделя
+            return eventDate >= today && eventDate <= nextWeek;
         } else {
-            return eventDate >= today; // Все грядущие
+            return eventDate >= today;
         }
     });
 
-    // Сортируем по дате (чтобы ближайшие были сверху)
     filteredEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
 
-    // Если мероприятий нет, показываем заглушку
     if (filteredEvents.length === 0) {
         grid.innerHTML = `<p style="text-align: center; grid-column: 1 / -1; font-size: 1.2rem; color: #555;">На этот период мероприятий пока нет. Загляните позже!</p>`;
         return;
     }
 
-    // Отрисовываем карточки
     filteredEvents.forEach(event => {
         const card = document.createElement("div");
         card.classList.add("afisha-card");
@@ -292,41 +289,14 @@ function renderAfisha() {
     });
 }
 
-// Функция переключения фильтров
 function setFilter(filterType) {
     currentFilter = filterType;
     
-    // Меняем активную кнопку
     document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active'); // Подсвечиваем нажатую кнопку
+    if (event && event.target) {
+        event.target.classList.add('active');
+    }
     
-    renderAfisha();
-}
-
-    if (!isArchiveView && !isFutureView && currentList.innerHTML === "") {
-        currentList.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #666; font-size: 1.2rem; padding: 20px;">На ближайшую неделю мероприятий пока нет. Нажмите «Грядущие мероприятия», чтобы увидеть все.</p>`;
-    }
-
-    if (isArchiveView) {
-        currentList.classList.add("hidden");
-        archiveList.classList.remove("hidden");
-        futureBtn.textContent = "Грядущие мероприятия";
-    } else {
-        currentList.classList.remove("hidden");
-        archiveList.classList.add("hidden");
-        futureBtn.textContent = isFutureView ? "Только на эту неделю" : "Грядущие мероприятия";
-    }
-}
-
-function toggleArchive() {
-    isArchiveView = !isArchiveView;
-    if (isArchiveView) isFutureView = false;
-    renderAfisha();
-}
-
-function toggleFuture() {
-    isFutureView = !isFutureView;
-    if (isFutureView) isArchiveView = false;
     renderAfisha();
 }
 
@@ -346,29 +316,23 @@ function renderContent() {
     const galleryContainer = document.getElementById("gallery-container");
     const infoContainer = document.getElementById("info-container");
 
-    // Останавливаем предыдущий таймер галереи, если он был
+    if (!galleryContainer || !infoContainer) return;
+
     if (galleryInterval) {
         clearInterval(galleryInterval);
     }
 
-    // Очищаем контейнеры
     galleryContainer.innerHTML = "";
     infoContainer.innerHTML = "";
 
-    // Если выбрано "О нас" или "Меню", скрываем галерею
     if (currentCafe === 'about' || currentTab === 'menu') {
         galleryContainer.style.display = "none";
     } else {
         galleryContainer.style.display = "block";
-        
-        // Выбираем нужный массив картинок
         const currentGallery = currentCafe === 'cafe1' ? galleryCafe1 : galleryCafe2;
-        
-        // Запускаем карусель
         startGallery(currentGallery, galleryContainer);
     }
 
-    // Отрисовка текстового контента
     if (currentTab === 'main') {
         infoContainer.innerHTML = `
             <h2>${cafe.name}</h2>
@@ -378,7 +342,6 @@ function renderContent() {
             <p><strong>📞 Телефон:</strong> ${cafe.phone}</p>
         `;
     } else if (currentTab === 'menu') {
-        // ... (код меню остается без изменений)
         let menuHtml = `<h2>Меню: ${cafe.name}</h2>`;
         if (cafe.menu.length === 0) {
             menuHtml += `<p style="margin-top: 20px;">Меню находится в разработке.</p>`;
@@ -395,45 +358,39 @@ function renderContent() {
         infoContainer.innerHTML = menuHtml;
     }
 }
-// Функция для автоматической карусели
+
 function startGallery(imagesArray, container) {
-    // Очищаем контейнер от старых элементов
     container.innerHTML = "";
-    
-    // Если массив пустой, выходим
     if (!imagesArray || imagesArray.length === 0) return;
 
     let slideIndex = 0;
-
-    // Создаем элемент картинки
     const img = document.createElement("img");
     img.classList.add("gallery-img");
     
-    // Функция для смены картинки
     const changeImage = (index) => {
-        img.style.opacity = 0; // Плавно скрываем
-        
+        img.style.opacity = 0;
         setTimeout(() => {
             img.src = imagesArray[index];
-            img.style.opacity = 1; // Плавно показываем
-        }, 500); // 0.5 сек на затухание
+            img.style.opacity = 1;
+        }, 500);
     };
 
-    // Устанавливаем первую картинку
     img.src = imagesArray[0];
     img.style.opacity = 1;
     
-    // Обработка ошибки, если картинки нет
     img.onerror = function() {
         this.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22800%22%20height%3D%22400%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%23eeeeee%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22200%22%20text-anchor%3D%22middle%22%20fill%3D%22%23999999%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3E%D0%A4%D0%BE%D1%82%D0%BE%20%D1%81%D0%BA%D0%BE%D1%80%D0%BE%20%D0%BF%D0%BE%D1%8F%D0%B2%D0%B8%D1%82%D1%81%D1%8F%3C%2Ftext%3E%3C%2Fsvg%3E';
     };
 
     container.appendChild(img);
 
-    // Запускаем интервал (15 секунд)
-    // Сохраняем его в глобальную переменную galleryInterval, чтобы можно было остановить
     galleryInterval = setInterval(() => {
-        slideIndex = (slideIndex + 1) % imagesArray.length; // Идем по кругу
+        slideIndex = (slideIndex + 1) % imagesArray.length;
         changeImage(slideIndex);
-    }, 10000); // 15000 миллисекунд = 15 секунд
+    }, 10000); // 10 секунд (можно поменять на 15000)
 }
+
+window.onload = () => {
+    renderAfisha();
+    renderContent();
+};

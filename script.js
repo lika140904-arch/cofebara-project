@@ -1,3 +1,20 @@
+// Массивы с фотографиями для галерей
+const galleryCafe1 = [
+    "images/cafe1-1.jpg", "images/cafe1-2.jpg", "images/cafe1-3.jpg",
+    "images/cafe1-4.jpg", "images/cafe1-5.jpg", "images/cafe1-6.jpg",
+    "images/cafe1-7.jpg", "images/cafe1-8.jpg", "images/cafe1-9.jpg",
+    "images/cafe1-10.jpg"
+];
+
+const galleryCafe2 = [
+    "images/cafe2-1.jpg", "images/cafe2-2.jpg", "images/cafe2-3.jpg",
+    "images/cafe2-4.jpg", "images/cafe2-5.jpg", "images/cafe2-6.jpg",
+    "images/cafe2-7.jpg", "images/cafe2-8.jpg", "images/cafe2-9.jpg",
+    "images/cafe2-10.jpg"
+];
+
+let currentSlide = 0;
+let galleryInterval = null;
 const cafes = {
     about: {
         name: "О наших арт-пространствах",

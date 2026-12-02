@@ -10,8 +10,8 @@ const cafes = {
     cafe1: {
         name: "КофеБара",
         description: "Уютное арт-пространство, специализирующееся на крафтовых напитках. У нас вы найдете авторские десерты, согревающие чаи, молочные коктейли и, конечно, идеальный кофе. Интерьер выполнен в теплых тонах с кирпичными стенами, а главные обитатели наших стен — забавные капибары.",
-        address: "ул. Примерная, д. 1",
-        phone: "+7 (999) 111-22-33",
+        address: "ул. Казыбек би, д. 43",
+        phone: "+7 (701) 912-00-20",
         menu: [
             { category: "Крафтовый кофе", items: ["Раф капибара (с соленой карамелью) — 300 ₽", "Флэт уайт — 250 ₽", "Эспрессо-тоник — 280 ₽"] },
             { category: "Авторские десерты", items: ["Чизкейк с матчей — 350 ₽", "Тарт с лесными ягодами — 320 ₽", "Круассан с миндалем — 200 ₽"] },
@@ -22,8 +22,8 @@ const cafes = {
     cafe2: {
         name: "Капсула времени",
         description: "Второе арт-пространство. Здесь будет ваше описание.",
-        address: "ул. Примерная, д. 2",
-        phone: "+7 (999) 444-55-66",
+        address: "ул. Ашимбаева, д. 41",
+        phone: "+7 (701) 912-00-20",
         menu: [],
         image: ""
     }
@@ -108,9 +108,28 @@ function formatDate(dateString) {
 }
 
 function renderAfisha() {
+    // ... (твой массив events и переменные остаются без изменений)
+
+// Новая функция для определения текущего месяца
+function updateAfishaTitle() {
+    const months = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+    const today = new Date();
+    const currentMonth = months[today.getMonth()];
+    const currentYear = today.getFullYear();
+    
+    const titleElement = document.getElementById("afisha-title");
+    if (titleElement) {
+        titleElement.textContent = `Афиша на ${currentMonth} ${currentYear}`;
+    }
+}
+
+function renderAfisha() {
+    // Вызываем функцию обновления заголовка при каждой отрисовке
+    updateAfishaTitle();
+
     const currentList = document.getElementById("afisha-current");
     const archiveList = document.getElementById("afisha-archive");
-    
+    // ... (остальной код функции renderAfisha остается без изменений)
     currentList.innerHTML = "";
     archiveList.innerHTML = "";
 

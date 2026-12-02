@@ -9,8 +9,6 @@ const galleryCafe1 = [
 const galleryCafe2 = [
     "images/cafe1-1.jpg", "images/cafe1-2.jpg", "images/cafe1-3.jpg",
     "images/cafe1-4.jpg", "images/cafe1-5.jpg", "images/cafe1-6.jpg",
-    "images/cafe1-7.jpg", "images/cafe1-8.jpg", "images/cafe1-9.jpg",
-    "images/cafe1-10.jpg"
 ];
 
 let currentSlide = 0;

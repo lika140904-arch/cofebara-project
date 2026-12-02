@@ -25,17 +25,21 @@
         </div>
     </header>
 
-    <section class="afisha-section">
+        <section class="afisha-section">
         <div class="afisha-header">
             <h2 id="afisha-title">Афиша</h2>
-            <div class="afisha-controls">
-                <button class="archive-btn" id="btn-future" onclick="toggleFuture()">Грядущие мероприятия</button>
-                <button class="archive-btn" onclick="toggleArchive()">Архив</button>
+            <!-- Кнопки фильтрации -->
+            <div class="afisha-filters">
+                <button class="filter-btn active" onclick="setFilter('week')">На этой неделе</button>
+                <button class="filter-btn" onclick="setFilter('upcoming')">Все грядущие</button>
+                <button class="filter-btn" onclick="setFilter('archive')">Архив</button>
             </div>
         </div>
         
-        <div id="afisha-current" class="afisha-grid"></div>
-        <div id="afisha-archive" class="afisha-grid hidden"></div>
+        <!-- Сетка с мероприятиями -->
+        <div id="afisha-grid" class="afisha-grid">
+            <!-- Сюда скрипт будет вставлять карточки -->
+        </div>
     </section>
 
     <main id="content">

@@ -390,3 +390,34 @@ body {
     object-fit: cover; /* Картинка заполняет контейнер без искажений */
     transition: opacity 0.5s ease-in-out; /* Плавное затухание */
 }
+/* --- Стили для фильтров афиши --- */
+.afisha-filters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 2px solid var(--black);
+    color: var(--black);
+    padding: 8px 15px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 20px; /* Скругленные края для стиля */
+}
+
+.filter-btn:hover {
+    background: var(--black);
+    color: var(--beige);
+}
+
+/* Активная кнопка (когда выбрана) */
+.filter-btn.active {
+    background: var(--black);
+    color: var(--ochre);
+    border-color: var(--black);
+}

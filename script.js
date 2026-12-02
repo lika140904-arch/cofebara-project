@@ -330,20 +330,42 @@ function switchTab(tab) {
 
 function renderContent() {
     const cafe = cafes[currentCafe];
-    const contentDiv = document.getElementById("content");
+    const galleryContainer = document.getElementById("gallery-container");
+    const infoContainer = document.getElementById("info-container");
 
+    // Останавливаем предыдущий таймер галереи, если он был
+    if (galleryInterval) {
+        clearInterval(galleryInterval);
+    }
+
+    // Очищаем контейнеры
+    galleryContainer.innerHTML = "";
+    infoContainer.innerHTML = "";
+
+    // Если выбрано "О нас" или "Меню", скрываем галерею
+    if (currentCafe === 'about' || currentTab === 'menu') {
+        galleryContainer.style.display = "none";
+    } else {
+        galleryContainer.style.display = "block";
+        
+        // Выбираем нужный массив картинок
+        const currentGallery = currentCafe === 'cafe1' ? galleryCafe1 : galleryCafe2;
+        
+        // Запускаем карусель
+        startGallery(currentGallery, galleryContainer);
+    }
+
+    // Отрисовка текстового контента
     if (currentTab === 'main') {
-        contentDiv.innerHTML = `
+        infoContainer.innerHTML = `
             <h2>${cafe.name}</h2>
             <p style="margin: 20px 0; font-size: 1.1rem; line-height: 1.6; color: #555;">${cafe.description}</p>
-            <div class="image-placeholder">
-                ${cafe.image ? `<img src="${cafe.image}" alt="${cafe.name}" style="width: 100%; height: 100%; object-fit: cover;">` : '[Здесь будет фото интерьера]'}
-            </div>
             ${cafe.menu.length > 0 ? `<div style="margin-bottom: 30px;"><button class="action-btn" onclick="switchTab('menu')">Посмотреть меню</button></div>` : ''}
             <p><strong>📍 Адрес:</strong> ${cafe.address}</p>
             <p><strong>📞 Телефон:</strong> ${cafe.phone}</p>
         `;
     } else if (currentTab === 'menu') {
+        // ... (код меню остается без изменений)
         let menuHtml = `<h2>Меню: ${cafe.name}</h2>`;
         if (cafe.menu.length === 0) {
             menuHtml += `<p style="margin-top: 20px;">Меню находится в разработке.</p>`;
@@ -357,8 +379,39 @@ function renderContent() {
             });
         }
         menuHtml += `<button class="action-btn" onclick="switchTab('main')">← Назад к кафе</button>`;
-        contentDiv.innerHTML = menuHtml;
+        infoContainer.innerHTML = menuHtml;
     }
+}
+// Функция для автоматической карусели
+function startGallery(imagesArray, container) {
+    currentSlide = 0;
+
+    // Создаем картинку
+    const img = document.createElement("img");
+    img.src = imagesArray[currentSlide];
+    img.classList.add("gallery-img");
+    img.style.opacity = 1; // Начальная прозрачность
+
+    // Добавляем обработку ошибки (если картинки нет)
+    img.onerror = function() {
+        this.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22800%22%20height%3D%22400%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%23eeeeee%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22200%22%20text-anchor%3D%22middle%22%20fill%3D%22%23999999%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3E%D0%A4%D0%BE%D1%82%D0%BE%20%D1%81%D0%BA%D0%BE%D1%80%D0%BE%20%D0%BF%D0%BE%D1%8F%D0%B2%D0%B8%D1%82%D1%81%D1%8F%3C%2Ftext%3E%3C%2Fsvg%3E';
+    };
+
+    container.appendChild(img);
+
+    // Запускаем интервал (15 секунд = 15000 мс)
+    galleryInterval = setInterval(() => {
+        // Плавно скрываем текущую картинку
+        img.style.opacity = 0;
+
+        // Ждем полсекунды (пока идет анимация затухания), меняем картинку и проявляем
+        setTimeout(() => {
+            currentSlide = (currentSlide + 1) % imagesArray.length; // Следующая картинка по кругу
+            img.src = imagesArray[currentSlide];
+            img.style.opacity = 1;
+        }, 500); // 500 мс на затухание
+
+    }, 15000); // 15000 мс = 15 секунд
 }
 
 window.onload = () => {

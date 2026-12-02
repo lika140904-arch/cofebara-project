@@ -382,37 +382,43 @@ function renderContent() {
 }
 // Функция для автоматической карусели
 function startGallery(imagesArray, container) {
-    currentSlide = 0;
+    // Очищаем контейнер от старых элементов
+    container.innerHTML = "";
+    
+    // Если массив пустой, выходим
+    if (!imagesArray || imagesArray.length === 0) return;
 
-    // Создаем картинку
+    let slideIndex = 0;
+
+    // Создаем элемент картинки
     const img = document.createElement("img");
-    img.src = imagesArray[currentSlide];
     img.classList.add("gallery-img");
-    img.style.opacity = 1; // Начальная прозрачность
+    
+    // Функция для смены картинки
+    const changeImage = (index) => {
+        img.style.opacity = 0; // Плавно скрываем
+        
+        setTimeout(() => {
+            img.src = imagesArray[index];
+            img.style.opacity = 1; // Плавно показываем
+        }, 500); // 0.5 сек на затухание
+    };
 
-    // Добавляем обработку ошибки (если картинки нет)
+    // Устанавливаем первую картинку
+    img.src = imagesArray[0];
+    img.style.opacity = 1;
+    
+    // Обработка ошибки, если картинки нет
     img.onerror = function() {
         this.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22800%22%20height%3D%22400%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%23eeeeee%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22200%22%20text-anchor%3D%22middle%22%20fill%3D%22%23999999%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%3E%D0%A4%D0%BE%D1%82%D0%BE%20%D1%81%D0%BA%D0%BE%D1%80%D0%BE%20%D0%BF%D0%BE%D1%8F%D0%B2%D0%B8%D1%82%D1%81%D1%8F%3C%2Ftext%3E%3C%2Fsvg%3E';
     };
 
     container.appendChild(img);
 
-    // Запускаем интервал (15 секунд = 15000 мс)
+    // Запускаем интервал (15 секунд)
+    // Сохраняем его в глобальную переменную galleryInterval, чтобы можно было остановить
     galleryInterval = setInterval(() => {
-        // Плавно скрываем текущую картинку
-        img.style.opacity = 0;
-
-        // Ждем полсекунды (пока идет анимация затухания), меняем картинку и проявляем
-        setTimeout(() => {
-            currentSlide = (currentSlide + 1) % imagesArray.length; // Следующая картинка по кругу
-            img.src = imagesArray[currentSlide];
-            img.style.opacity = 1;
-        }, 500); // 500 мс на затухание
-
-    }, 15000); // 15000 мс = 15 секунд
+        slideIndex = (slideIndex + 1) % imagesArray.length; // Идем по кругу
+        changeImage(slideIndex);
+    }, 10000); // 15000 миллисекунд = 15 секунд
 }
-
-window.onload = () => {
-    renderAfisha();
-    renderContent();
-};

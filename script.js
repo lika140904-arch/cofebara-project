@@ -25,179 +25,53 @@ const cafes = {
         address: "Ашимбаева 41",
         phone: "+7 (999) 444-55-66",
         menu: [
-            { 
-                category: "Кофе классический", 
-                items: [
-                    "Эспрессо (0.2) — 900 ₸", 
-                    "Американо (0.2 / 0.3) — 1200 / 2000 ₸", 
-                    "Капучино (0.2 / 0.3 / 0.4 / 0.5) — 1500 / 1700 / 1900 / 2200 ₸", 
-                    "Латте (0.2 / 0.3 / 0.4 / 0.5) — 1500 / 1700 / 1900 / 2200 ₸", 
-                    "Флэт уайт (0.2) — 1500 ₸", 
-                    "Шмель кофе (0.5) — 2500 ₸", 
-                    "Раф классика (0.2 / 0.3 / 0.4) — 1700 / 1900 / 2200 ₸"
-                ] 
-            },
-            { 
-                category: "Чай в чайниках (1 литр)", 
-                items: [
-                    "Черный — 2000 ₸", 
-                    "Зеленый — 2000 ₸", 
-                    "Марокканский — 3500 ₸", 
-                    "Ташкентский — 3500 ₸", 
-                    "Каркаде — 3000 ₸", 
-                    "Имбирный — 3500 ₸", 
-                    "Облепиховый — 3500 ₸", 
-                    "Молочный чай — 3500 ₸"
-                ] 
-            },
-            { 
-                category: "Чай букетный", 
-                items: [
-                    "Чай Tastebrew (0.4 / 1 л) — 1800 / 3600 ₸"
-                ] 
-            },
-            { 
-                category: "Чекуаты (Горячий шоколад)", 
-                items: [
-                    "Горячий шоколад (0.2 / 0.3 / 0.4) — 1800 / 2000 / 2200 ₸", 
-                    "Горячий шоколад Pate de Gimauve (0.2 / 0.3 / 0.4) — 1800 / 2000 / 2200 ₸", 
-                    "Итальянский ванильный горячий шоколад (0.2 / 0.3 / 0.4) — 2000 / 2200 / 2500 ₸", 
-                    "Какао (0.2 / 0.3 / 0.4) — 1600 / 1800 / 2000 ₸", 
-                    "Какао Pate de Gimauve (0.2 / 0.3 / 0.4) — 1600 / 1800 / 2000 ₸"
-                ] 
-            },
-            { 
-                category: "Маття", 
-                items: [
-                    "Зеленая маття (0.2 / 0.3 / 0.4) — 1800 / 2000 / 2200 ₸", 
-                    "Тоубая маття (0.2 / 0.3 / 0.4) — 1800 / 2000 / 2200 ₸"
-                ] 
-            },
-            { 
-                category: "Молочные коктейли", 
-                items: [
-                    "Шоколадный (0.4 / 0.5) — 2300 / 2500 ₸", 
-                    "Ванильный (0.4 / 0.5) — 2300 / 2500 ₸", 
-                    "Клубничный (0.4 / 0.5) — 2300 / 2500 ₸", 
-                    "Банановый (0.4 / 0.5) — 2300 / 2500 ₸"
-                ] 
-            },
-            { 
-                category: "Морсы", 
-                items: [
-                    "Шоколадный (0.5 / 1 л) — 2000 / 4000 ₸", 
-                    "Ванильный (0.5 / 1 л) — 2000 / 4000 ₸", 
-                    "Клубничный (0.5 / 1 л) — 2000 / 4000 ₸", 
-                    "Банановый (0.5 / 1 л) — 2000 / 4000 ₸"
-                ] 
-            },
-            { 
-                category: "Добавки к кофе", 
-                items: [
-                    "Сироп — 200 ₸", 
-                    "Альтернативное молоко — 300 ₸", 
-                    "Декаф — 300 ₸"
-                ] 
-            }
+            { category: "Кофе классический", items: ["Эспрессо (0.2) — 300 ₸", "Американо (0.2 / 0.3) — 1200 / 2000 ₸", "Капучино (0.2 / 0.3 / 0.4 / 0.5) — 1500 / 1700 / 1900 / 2200 ₸", "Латте (0.2 / 0.3 / 0.4 / 0.5) — 1500 / 1700 / 1900 / 2200 ₸", "Флэт уайт (0.2) — 1500 ₸", "Шмель кофе (0.5) — 2500 ₸", "Раф классика (0.2 / 0.3 / 0.4) — 1700 / 1900 / 2200 ₸"] },
+            { category: "Чай в чайниках (1 литр)", items: ["Черный — 2000 ₸", "Зеленый — 2000 ₸", "Марокканский — 3500 ₸", "Ташкентский — 3500 ₸", "Каркаде — 3000 ₸", "Имбирный — 3500 ₸", "Облепиховый — 3500 ₸", "Молочный чай — 3500 ₸"] },
+            { category: "Чай букетный", items: ["Чай Tastebrew (0.4 / 1 л) — 1800 / 3600 ₸"] },
+            { category: "Чекуаты (Горячий шоколад)", items: ["Горячий шоколад (0.2 / 0.3 / 0.4) — 1800 / 2000 / 2200 ₸", "Горячий шоколад Pate de Gimauve (0.2 / 0.3 / 0.4) — 1800 / 2000 / 2200 ₸", "Итальянский ванильный горячий шоколад (0.2 / 0.3 / 0.4) — 2000 / 2200 / 2500 ₸", "Какао (0.2 / 0.3 / 0.4) — 1600 / 1800 / 2000 ₸", "Какао Pate de Gimauve (0.2 / 0.3 / 0.4) — 1600 / 1800 / 2000 ₸"] },
+            { category: "Маття", items: ["Зеленая маття (0.2 / 0.3 / 0.4) — 1800 / 2000 / 2200 ₸", "Тоубая маття (0.2 / 0.3 / 0.4) — 1800 / 2000 / 2200 ₸"] },
+            { category: "Молочные коктейли", items: ["Шоколадный (0.4 / 0.5) — 2300 / 2500 ₸", "Ванильный (0.4 / 0.5) — 2300 / 2500 ₸", "Клубничный (0.4 / 0.5) — 2300 / 2500 ₸", "Банановый (0.4 / 0.5) — 2300 / 2500 ₸"] },
+            { category: "Морсы", items: ["Шоколадный (0.5 / 1 л) — 2000 / 4000 ₸", "Ванильный (0.5 / 1 л) — 2000 / 4000 ₸", "Клубничный (0.5 / 1 л) — 2000 / 4000 ₸", "Банановый (0.5 / 1 л) — 2000 / 4000 ₸"] },
+            { category: "Добавки к кофе", items: ["Сироп — 200 ₸", "Альтернативное молоко — 300 ₸", "Декаф — 300 ₸"] }
         ],
-        image: "" 
+        image: ""
     }
 };
 
 const events = [
-    {
-        date: "2026-12-05",
-        time: "18:00",
-        title: "Концерт «С черточкой всем дорогой, между Алма и Атой»",
-        location: "Арт-кафе «Рыжий кот» (Казыбек Би 43)",
-        description: "Большой концерт Алматинских песен."
-    },
-    {
-        date: "2026-12-12",
-        time: "18:00",
-        title: "Сборный РОК квартирник «АнтиФриz»",
-        location: "Крафт-кофейня «КофеБара» (Казыбек Би 43)",
-        description: "Живой звук и отличная компания."
-    },
-    {
-        date: "2026-12-13",
-        time: "16:00",
-        title: "Музыкально-поэтический вечер «Вместе теплее»",
-        location: "КофеБара",
-        description: "Зимняя любовная лирика."
-    },
-    {
-        date: "2026-12-19",
-        time: "17:00",
-        title: "Костюмированная экскурсия «19 век, праздничный город Верный»",
-        location: "Исторический буфет «Капсула времени» (Ашимбаева 41)",
-        description: "Театрализованное погружение в историю."
-    },
-    {
-        date: "2026-12-25",
-        time: "18:00",
-        title: "Праздничный концерт «Рождественская сказка»",
-        location: "Кафе «КофеБара» (Казыбек Би 43)",
-        description: "Создаем новогоднее настроение вместе."
-    },
-    {
-        date: "2026-12-26",
-        time: "18:00",
-        title: "Зимний вечер романса с Николаем Хан",
-        location: "КофеБара",
-        description: "«Сердца не стало, а память жива»."
-    },
-    {
-        date: "2026-12-27",
-        time: "18:00",
-        title: "Новогоднее шоу «Голубой огонёк» (Рок-программа)",
-        location: "КофеБара",
-        description: "Грянет рок! Прямая трансляция из КофеБары."
-    },
-    {
-        date: "2026-12-27",
-        time: "18:00",
-        title: "Новогоднее шоу «Голубой огонёк» (Старая гвардия)",
-        location: "Капсула времени",
-        description: "Зажжёт старая гвардия! Прямая трансляция из Капсулы времени."
-    },
-    {
-        date: "2026-12-29",
-        time: "18:00",
-        title: "Грандиозный новогодний бал-маскарад",
-        location: "КофеБара",
-        description: "Театр «Альмадера» приглашает на главное событие зимы."
-    }
+    { date: "2026-12-05", time: "18:00", title: "Концерт «С черточкой всем дорогой»", location: "Арт-кафе «Рыжий кот»", description: "Большой концерт Алматинских песен." },
+    { date: "2026-12-12", time: "18:00", title: "Сборный РОК квартирник «АнтиФриz»", location: "КофеБара", description: "Живой звук и отличная компания." },
+    { date: "2026-12-13", time: "16:00", title: "Вечер «Вместе теплее»", location: "КофеБара", description: "Зимняя любовная лирика." },
+    { date: "2026-12-19", time: "17:00", title: "Экскурсия «19 век, город Верный»", location: "Капсула времени", description: "Театрализованное погружение в историю." },
+    { date: "2026-12-25", time: "18:00", title: "Концерт «Рождественская сказка»", location: "КофеБара", description: "Создаем новогоднее настроение." },
+    { date: "2026-12-26", time: "18:00", title: "Вечер романса с Николаем Хан", location: "КофеБара", description: "«Сердца не стало, а память жива»." },
+    { date: "2026-12-27", time: "18:00", title: "Шоу «Голубой огонёк» (Рок)", location: "КофеБара", description: "Прямая трансляция." },
+    { date: "2026-12-27", time: "18:00", title: "Шоу «Голубой огонёк» (Гвардия)", location: "Капсула времени", description: "Прямая трансляция." },
+    { date: "2026-12-29", time: "18:00", title: "Новогодний бал-маскарад", location: "КофеБара", description: "Театр «Альмадера»." }
 ];
 
 let currentCafe = 'about';
 let currentTab = 'main';
 let isArchiveView = false;
-let isFutureView = false; // НОВАЯ ПЕРЕМЕННАЯ
+let isFutureView = false;
 
 function formatDate(dateString) {
     const months = ["Января", "Февраля", "Марта", "Апреля", "Мая", "Июня", "Июля", "Августа", "Сентября", "Октября", "Ноября", "Декабря"];
     const dateObj = new Date(dateString);
-    const day = dateObj.getDate();
-    const month = months[dateObj.getMonth()];
-    return `${day} ${month}`;
+    return `${dateObj.getDate()} ${months[dateObj.getMonth()]}`;
 }
 
 function updateAfishaTitle() {
     const months = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
     const today = new Date();
-    const currentMonth = months[today.getMonth()];
-    const currentYear = today.getFullYear();
-    
     const titleElement = document.getElementById("afisha-title");
     if (titleElement) {
-        titleElement.textContent = `Афиша на ${currentMonth} ${currentYear}`;
+        titleElement.textContent = `Афиша на ${months[today.getMonth()]} ${today.getFullYear()}`;
     }
 }
 
 function renderAfisha() {
     updateAfishaTitle();
-
     const currentList = document.getElementById("afisha-current");
     const archiveList = document.getElementById("afisha-archive");
     const futureBtn = document.getElementById("btn-future");
@@ -206,9 +80,7 @@ function renderAfisha() {
     archiveList.innerHTML = "";
 
     const today = new Date();
-    today.setHours(0, 0, 0, 0); // Сбрасываем время, чтобы сравнивать только даты
-
-    // Вычисляем дату через 7 дней
+    today.setHours(0, 0, 0, 0); 
     const nextWeek = new Date(today);
     nextWeek.setDate(today.getDate() + 7);
 
@@ -217,12 +89,7 @@ function renderAfisha() {
         const isPast = eventDate < today;
         const isThisWeek = eventDate >= today && eventDate <= nextWeek;
 
-        // Логика отображения:
-        // 1. Если включен архив - показываем только прошедшие
-        // 2. Если включен "Грядущие" - показываем все будущие
-        // 3. В обычном режиме - показываем только на ближайшую неделю
         let shouldDisplay = false;
-        
         if (isArchiveView) {
             shouldDisplay = isPast;
         } else if (isFutureView) {
@@ -234,14 +101,12 @@ function renderAfisha() {
         if (shouldDisplay) {
             const card = document.createElement("div");
             card.classList.add("afisha-card");
-            
             card.innerHTML = `
                 <div class="event-date">${formatDate(event.date)} в ${event.time}</div>
                 <h3>${event.title}</h3>
                 <p class="event-location">📍 ${event.location}</p>
                 <p>${event.description}</p>
             `;
-
             if (isArchiveView) {
                 archiveList.appendChild(card);
             } else {
@@ -250,12 +115,10 @@ function renderAfisha() {
         }
     });
 
-    // Если в ближайшую неделю ничего нет, показываем заглушку
     if (!isArchiveView && !isFutureView && currentList.innerHTML === "") {
-        currentList.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #666;">На ближайшую неделю мероприятий пока нет. Нажмите «Грядущие мероприятия», чтобы увидеть все.</p>`;
+        currentList.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #666; font-size: 1.2rem; padding: 20px;">На ближайшую неделю мероприятий пока нет. Нажмите «Грядущие мероприятия», чтобы увидеть все.</p>`;
     }
 
-    // Переключаем видимость блоков и меняем текст на кнопке
     if (isArchiveView) {
         currentList.classList.add("hidden");
         archiveList.classList.remove("hidden");
@@ -263,34 +126,19 @@ function renderAfisha() {
     } else {
         currentList.classList.remove("hidden");
         archiveList.classList.add("hidden");
-        
-        if (isFutureView) {
-            futureBtn.textContent = "Только на эту неделю";
-        } else {
-            futureBtn.textContent = "Грядущие мероприятия";
-        }
-    }
-}
-
-    if (isArchiveView) {
-        currentList.classList.add("hidden");
-        archiveList.classList.remove("hidden");
-    } else {
-        currentList.classList.remove("hidden");
-        archiveList.classList.add("hidden");
+        futureBtn.textContent = isFutureView ? "Только на эту неделю" : "Грядущие мероприятия";
     }
 }
 
 function toggleArchive() {
     isArchiveView = !isArchiveView;
-    if (isArchiveView) isFutureView = false; // Сбрасываем другой режим
+    if (isArchiveView) isFutureView = false;
     renderAfisha();
 }
 
-// НОВАЯ ФУНКЦИЯ
 function toggleFuture() {
     isFutureView = !isFutureView;
-    if (isFutureView) isArchiveView = false; // Сбрасываем другой режим
+    if (isFutureView) isArchiveView = false;
     renderAfisha();
 }
 
